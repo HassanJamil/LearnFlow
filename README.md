@@ -11,7 +11,8 @@
 
 <n8n-demo workflow="https://raw.githubusercontent.com/HassanJamil/LearnFlow/main/workflows/learnflow-workflow.json"></n8n-demo>
 
-👉 **[Open the interactive workflow viewer (GitHub Pages)](https://HassanJamil.github.io/LearnFlow/)** (served from `docs/index.html`).
+👉 **[Open the interactive workflow viewer](https://HassanJamil.github.io/LearnFlow/)** (served from `docs/index.html` *(Ctrl/Cmd + click to open in a new tab)*).
+
 Below is a static workflow diagram.
 
 ![LearnFlow workflow diagram](assets/workflow-diagram.png)
