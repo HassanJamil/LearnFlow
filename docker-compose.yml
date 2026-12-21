@@ -1,0 +1,35 @@
+# Local LearnFlow stack: n8n (+ optional Apache Tika).
+# Ollama runs on your host machine (GPU access is simpler that way).
+#
+#   docker compose up -d                    # n8n only
+#   docker compose --profile tika up -d     # n8n + Apache Tika (.doc support)
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: learnflow-n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-UTC}
+      - TZ=${TZ:-UTC}
+      - N8N_RUNNERS_TASK_TIMEOUT=${N8N_RUNNERS_TASK_TIMEOUT:-1800}
+      - N8N_PAYLOAD_SIZE_MAX=${N8N_PAYLOAD_SIZE_MAX:-64}
+      - WEBHOOK_URL=${WEBHOOK_URL:-http://localhost:5678/}
+    extra_hosts:
+      # Lets the container reach Ollama on the host (needed on Linux; harmless on Docker Desktop)
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  tika:
+    image: apache/tika:latest
+    container_name: learnflow-tika
+    restart: unless-stopped
+    profiles: ["tika"]
+    ports:
+      - "${TIKA_PORT:-9998}:9998"
+
+volumes:
+  n8n_data:
