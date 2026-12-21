@@ -11,9 +11,8 @@
 
 <n8n-demo workflow="https://raw.githubusercontent.com/HassanJamil/LearnFlow/main/workflows/learnflow-workflow.json"></n8n-demo>
 
-> **Note:** GitHub's Markdown renderer removes custom HTML tags and scripts, so the `<n8n-demo>` tag above will not render on this page.
-> 👉 **[Open the interactive viewer (GitHub Pages)](https://HassanJamil.github.io/LearnFlow/)** (served from `docs/index.html`).
-> Below is a static diagram as a reliable fallback.
+👉 **[Open the interactive workflow viewer (GitHub Pages)](https://HassanJamil.github.io/LearnFlow/)** (served from `docs/index.html`).
+Below is a static workflow diagram.
 
 ![LearnFlow workflow diagram](assets/workflow-diagram.png)
 
